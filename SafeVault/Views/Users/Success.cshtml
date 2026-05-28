@@ -1,0 +1,38 @@
+@model List<SafeVault.Models.UserInputModel>
+
+@{
+    ViewData["Title"] = "Registered Users";
+}
+
+<h1>Registered Users</h1>
+<p>The data is displayed using Razor encoding to reduce XSS risk.</p>
+
+<form asp-controller="Users" asp-action="Search" method="get">
+    <input type="text" name="username" placeholder="Search username" />
+    <button type="submit">Search</button>
+</form>
+<br />
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Username</td>
+                <td>@user.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<br />
+<a asp-action="Create">Add another user</a>
+<br /><br />
+<form asp-controller="Account" asp-action="Logout" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit">Logout</button>
+</form>

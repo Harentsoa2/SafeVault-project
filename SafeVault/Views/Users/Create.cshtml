@@ -1,0 +1,36 @@
+@model SafeVault.Models.UserInputModel
+
+@{
+    ViewData["Title"] = "SafeVault User Registration";
+}
+
+<h1>SafeVault User Registration</h1>
+<p>This form uses validation and parameterized SQL queries to reduce security risks.</p>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div>
+        <label asp-for="Username"></label><br />
+        <input asp-for="Username" />
+        <span asp-validation-for="Username" style="color:red"></span>
+    </div>
+    <br />
+    <div>
+        <label asp-for="Email"></label><br />
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" style="color:red"></span>
+    </div>
+    <br />
+    <button type="submit">Submit</button>
+</form>
+
+<div style="color:red">
+    @Html.ValidationSummary()
+</div>
+<br />
+<a asp-action="Success">View registered users</a>
+<br /><br />
+<form asp-controller="Account" asp-action="Logout" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit">Logout</button>
+</form>
